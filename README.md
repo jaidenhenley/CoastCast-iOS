@@ -1,46 +1,57 @@
 # CoastCast
 
-Real-time beach weather for five Michigan beaches. Check conditions, wave data, and alerts before you head out. Built with a cohort partner.
+Real-time beach weather for 54 Michigan beaches. Check conditions, wave data, and alerts before you head out. Built with a cohort partner.
 
-[View on TestFlight](https://testflight.apple.com/join/bHcPj25S) | [View Backend on GitHub](https://github.com/jaidenhenley/Python-MichiganWaterAPI)
+[View on the App Store](https://apps.apple.com/us/app/coastcast/id6760917476) | [View Backend on GitHub](https://github.com/jaidenhenley/Python-MichiganWaterAPI)
+
+<p>
+  <img src="docs/screenshots/home.jpg" alt="Home screen with nearby beaches" width="200">
+  <img src="docs/screenshots/search.jpg" alt="Search and filter" width="200">
+  <img src="docs/screenshots/map.jpg" alt="Map with beach pins" width="200">
+  <img src="docs/screenshots/beach-detail.jpg" alt="Beach detail with current conditions" width="200">
+</p>
 
 ## Stack
 
-Swift, SwiftUI, MapKit
+Swift, SwiftUI, MapKit, WeatherKit, Core ML, WidgetKit, App Intents
 
 ## Features
 
-- Real-time weather and wave conditions for five Michigan beaches
+- Real-time weather and wave conditions for 54 Michigan beaches
 - NWS alerts shown per beach
 - Beach detail view combining weather, buoy, and alert data into one screen
-- Map view showing all five beaches
+- Map view showing every beach
+- On-device crowd prediction with a Core ML model
+- E. coli water quality readings
+- Favorites with background notifications
+- Widgets and Siri Shortcuts
 
 ## Architecture
 
-Two-person project. The app calls a custom FastAPI backend that handles all the data. The frontend doesn't pull from NWS or NDBC directly. It calls one endpoint per beach and gets back everything it needs in a single response.
+Two-person project. Forecasts come from WeatherKit. Buoy readings, NWS alerts, and water quality come from a custom FastAPI backend, so the frontend doesn't pull from NWS or NDBC directly. It calls one endpoint per beach and gets that data back in a single response.
 
-**Map view.** All five beaches are pinned on a MapKit view. Tapping a beach opens its detail screen.
+**Map view.** All 54 beaches are pinned on a MapKit view. Tapping a beach opens its detail screen.
 
-**Beach detail view.** Each beach has a detail view showing current conditions, forecast, wave height, water temperature, and any active NWS alerts. All of this comes from one backend call to `/beaches/{id}`.
+**Beach detail view.** Each beach has a detail view showing current conditions, forecast, wave height, water temperature, and any active NWS alerts. The forecast comes from WeatherKit and the rest from one backend call to `/beaches/{id}/details`.
 
 **Data flow.** The app hits the backend on Render, gets back a combined dataset, and maps it to SwiftUI views.
 
 ## Requirements
 
-- Xcode 16+
+- Xcode 26+
 - iOS 18+
 
 ## Setup
 
 ```bash
-git clone https://github.com/jaidenhenley/Swift-MichiganAPIWeather.git
+git clone https://github.com/jaidenhenley/CoastCast-iOS.git
 ```
 
 Open in Xcode and run on a physical device or Simulator. The app points to the deployed backend on Render so no local server setup is needed.
 
 ## Developers
 
-Jaiden Henley | [Portfolio](https://jaidenhenley.github.io/JaidenHenleyPort/) | [LinkedIn](https://www.linkedin.com/in/jaiden-henley) | [jaidenhenleydev@gmail.com](mailto:jaidenhenleydev@gmail.com)
+Jaiden Henley | [Portfolio](https://jaidenhenley.com) | [LinkedIn](https://www.linkedin.com/in/jaiden-henley) | [jaidenhenleydev@gmail.com](mailto:jaidenhenleydev@gmail.com)
 
 George Clinkscales | [Portfolio](https://geoclink.github.io/portfolio/) | [LinkedIn](https://www.linkedin.com/in/george-clinkscales/) | [1lclink2@att.net](mailto:1lclink2@att.net)
 
